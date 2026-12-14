@@ -1,0 +1,25 @@
+project:
+  name: ResponsibleML-Gate
+  random_state: 42
+
+performance:
+  min_accuracy: 0.80
+
+drift:
+  max_psi: 0.25
+
+fairness:
+  max_equal_opportunity_gap: 0.10
+
+documentation:
+  required_fields:
+    - model_name
+    - version
+    - description
+    - intended_use
+    - training_data
+    - metrics
+    - fairness
+    - limitations
+    - risks
+    - monitoring
