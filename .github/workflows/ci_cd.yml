@@ -1,0 +1,15 @@
+name: ResponsibleML Gate CI/CD
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  initialization:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Initialization
+        run: echo "ResponsibleML Gate - Project initialized"
