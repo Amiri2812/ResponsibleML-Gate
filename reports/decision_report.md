@@ -1,6 +1,6 @@
 # ResponsibleML Gate - Decision Report
 
-Execution: 2026-12-15T00:36:04.712750+00:00
+Execution: 2026-12-15T19:43:46.669885+00:00
 Mode: demonstration
 Execution successful: True
 
@@ -8,14 +8,14 @@ Execution successful: True
 
 | Candidate | Version | Decision | Failed controls | Promoted |
 |---|---|---|---|---|
-| model_a | 4 | APPROVED | None | Yes |
-| model_b | 5 | BLOCKED | fairness | No |
-| model_c | 6 | BLOCKED | drift | No |
+| model_a | 10 | APPROVED | None | Yes |
+| model_b | 11 | BLOCKED | fairness | No |
+| model_c | 12 | BLOCKED | drift | No |
 
 ## Candidate: model_a
 
 - Decision: APPROVED
-- MLflow run: 479c2f0aba88425a90efb508af08a7a8
+- MLflow run: b8f90b9eeabd45a68d0e821d1b47ae31
 - Expected scenario: True
 
 ### performance - PASS
@@ -116,7 +116,7 @@ Message: Model card is complete and valid.
 ## Candidate: model_b
 
 - Decision: BLOCKED
-- MLflow run: 4f86e439b24c4ba190139d4f44b95abf
+- MLflow run: 75d64538c03441cb97ef57050ee880bd
 - Expected scenario: True
 
 ### performance - PASS
@@ -218,7 +218,7 @@ Message: Model card is complete and valid.
 ## Candidate: model_c
 
 - Decision: BLOCKED
-- MLflow run: 2fc84276bf9c4a4dbb19ed6284f46c48
+- MLflow run: 6ad09e798e2c42ca9e7677fbd000fe98
 - Expected scenario: True
 
 ### performance - PASS
@@ -323,7 +323,7 @@ Message: Model card is complete and valid.
 
 ## Final decision
 
-- model_a (version 4) was promoted to production.
+- model_a (version 10) was promoted to production.
 
 ## Limitations
 
