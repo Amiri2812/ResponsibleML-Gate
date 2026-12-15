@@ -1,573 +1,400 @@
+# ResponsibleML Gate
 
-# 🛡️ ResponsibleML Gate
+### Automated MLOps Governance for Responsible AI
 
-### Automated Governance Gate for Responsible Machine Learning Deployment
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![MLflow](https://img.shields.io/badge/MLflow-Tracking-orange)
+![Fairlearn](https://img.shields.io/badge/Fairlearn-Fairness-green)
+![Tests](https://img.shields.io/badge/Tests-37_passed-green)
+![GitHub Actions](https://github.com/Amiri2812/ResponsibleML-Gate/actions/workflows/ci_cd.yml/badge.svg)
 
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
-![MLflow](https://img.shields.io/badge/MLflow-Tracking-0194E2?logo=mlflow&logoColor=white)
-![Fairlearn](https://img.shields.io/badge/Fairlearn-Responsible_AI-8B5CF6)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?logo=githubactions&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-Testing-0A9EDC?logo=pytest&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In_Development-orange)
+## About the Project
 
----
+ResponsibleML Gate is an automated MLOps governance
+pipeline designed to evaluate machine learning models
+before authorizing their promotion to production.
 
-## 📌 Overview
+Unlike traditional deployment pipelines based primarily
+on predictive performance, ResponsibleML Gate integrates
+four mandatory responsible AI controls:
 
-**ResponsibleML Gate** is an automated MLOps governance
-framework designed to ensure that machine learning models
-meet performance, fairness, data stability, and documentation
-requirements before being promoted to production.
+- Predictive performance
+- Data drift
+- Fairness
+- Model documentation
 
-Traditional machine learning pipelines often prioritize
-predictive performance. However, a highly accurate model
-can still produce unfair decisions, suffer from data drift,
-or lack sufficient documentation.
+A model is promoted only when all governance controls
+are successfully validated.
 
-ResponsibleML Gate addresses these challenges by integrating
-an automated governance layer into the machine learning
-lifecycle.
+## Academic Context
 
-> A model should not be deployed simply because it performs
-> well. It must also be reliable, fair, transparent,
-> and properly documented.
+- Institution: ENSA Fes
+- Program: ISDIA3
+- Module: MLOps and Responsible AI
+- Academic year: 2026/2027
+- Project 6: Governance Gate in a CI/CD Pipeline
+- Supervisor: Mohammed Airaj
 
----
+## Authors
 
-## 🎯 Project Objectives
+- Amiri Abdelhadi
+- Chaibi Douae
 
-- Automate machine learning model validation.
-- Detect significant changes in data distributions.
-- Identify fairness violations across sensitive groups.
-- Enforce model documentation requirements.
-- Track experiments, metrics, and model versions.
-- Prevent non-compliant models from reaching production.
-- Integrate responsible AI controls into a CI/CD pipeline.
-- Provide transparent and explainable governance decisions.
+## Dataset
 
----
+The project uses the Adult Income dataset from
+the UCI Machine Learning Repository.
 
-## 🏗️ System Architecture
+Objective: predict whether annual income exceeds
+50,000 USD.
 
-```mermaid
-flowchart TD
-
-    A[Adult Income Dataset] --> B[Data Preprocessing]
-    B --> C[Model Training]
-    C --> D[Model Evaluation]
-
-    D --> E[Governance Gate]
-
-    E --> F[Performance Check]
-    E --> G[Data Drift Check]
-    E --> H[Fairness Check]
-    E --> I[Model Card Check]
-
-    F --> J{All Controls Passed?}
-    G --> J
-    H --> J
-    I --> J
-
-    J -->|Yes| K[APPROVED]
-    J -->|No| L[BLOCKED]
-
-    K --> M[Production Promotion]
-    L --> N[Corrective Actions]
-
-    J --> O[MLflow Tracking and Registry]
-    O --> P[Governance Dashboard]
-
-    style E fill:#2563eb,color:#fff
-    style K fill:#16a34a,color:#fff
-    style L fill:#dc2626,color:#fff
-    style M fill:#15803d,color:#fff
-```
-
----
-
-## 📊 Dataset
-
-The project uses the **Adult Income Dataset**, a public
-dataset commonly used in classification and algorithmic
-fairness experiments.
-
-The machine learning task consists of predicting whether
-an individual's annual income exceeds $50,000 based on
-demographic, educational, and professional attributes.
-
-| Attribute | Description |
-|---|---|
-| Dataset | Adult Income |
-| Task | Binary Classification |
-| Target | Annual Income |
-| Negative Class | Income ≤ $50K |
-| Positive Class | Income > $50K |
-| Sensitive Attributes | Sex, Race |
-| Domain | Socioeconomic Data |
-| Source | UCI Machine Learning Repository |
-
-**Dataset source:**
-
+Source:
 https://archive.ics.uci.edu/dataset/2/adult
 
-The dataset provides an experimental environment for
-evaluating predictive performance, data drift, and
-algorithmic fairness.
+The sensitive attribute used for fairness auditing
+is sex.
 
-The models developed in this project are intended for
-experimentation and are not intended for real-world
-decisions about individuals.
+The project is intended for academic experimentation,
+not real financial or employment decisions.
 
----
-
-## 🔐 Governance Gate
-
-The Governance Gate is the core component of the system.
-
-Every candidate model must satisfy four mandatory
-governance controls before being eligible for production
-promotion.
-
-| Control | Metric / Method | Validation Objective |
-|---|---|---|
-| Performance | Accuracy | Ensure predictive reliability |
-| Data Drift | Population Stability Index (PSI) | Detect distribution changes |
-| Fairness | Equal Opportunity Gap | Identify disparities between groups |
-| Documentation | Model Card Validation | Ensure transparency and traceability |
-
-### 01 — Performance Validation
-
-Evaluates the predictive performance of the candidate model
-against a predefined minimum acceptance threshold.
-
-Additional metrics may include:
-
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
-
-A model that does not satisfy the minimum performance
-requirement is automatically rejected.
-
-### 02 — Data Drift Detection
-
-Measures changes between the reference training data
-and recent data using the **Population Stability Index
-(PSI)**.
-
-The objective is to identify distribution changes that may
-affect model reliability.
-
-Significant data drift triggers a governance failure and
-prevents automatic production promotion.
-
-### 03 — Fairness Evaluation
-
-Evaluates whether the model produces comparable outcomes
-across sensitive demographic groups.
-
-The primary fairness metric is the **Equal Opportunity
-Gap**, which measures differences in True Positive Rates
-between groups.
-
-The model is blocked when the measured disparity exceeds
-the configured acceptance threshold.
-
-### 04 — Model Card Validation
-
-Verifies the existence, completeness, and structural
-validity of the model documentation.
-
-Each model card should document:
-
-- Model identification and version.
-- Model architecture and algorithm.
-- Training data.
-- Intended use.
-- Performance metrics.
-- Fairness evaluation.
-- Known limitations.
-- Monitoring requirements.
-
-Incomplete or invalid documentation prevents production
-promotion.
-
----
-
-## 🚦 Governance Decision Policy
-
-The final governance decision follows a strict validation
-policy:
-
-```text
-APPROVED =
-    Performance Check
-    AND Data Drift Check
-    AND Fairness Check
-    AND Model Card Check
-```
-
-| Performance | Drift | Fairness | Documentation | Decision |
-|:---:|:---:|:---:|:---:|:---:|
-| ✅ | ✅ | ✅ | ✅ | APPROVED |
-| ❌ | ✅ | ✅ | ✅ | BLOCKED |
-| ✅ | ❌ | ✅ | ✅ | BLOCKED |
-| ✅ | ✅ | ❌ | ✅ | BLOCKED |
-| ✅ | ✅ | ✅ | ❌ | BLOCKED |
-
-Only models that successfully pass all four controls
-are eligible for production promotion.
-
-A blocked model must undergo corrective actions and
-a new governance evaluation before being reconsidered.
-
----
-
-## 🧪 Experimental Scenarios
-
-Three candidate models are evaluated to demonstrate
-the effectiveness of the governance system.
-
-| Candidate | Experimental Scenario | Expected Decision |
-|---|---|:---:|
-| Model A | Compliant candidate | ✅ APPROVED |
-| Model B | Fairness violation | ❌ BLOCKED |
-| Model C | Significant data drift | ❌ BLOCKED |
-
-### Model A — Compliant Candidate
-
-A reference model designed to satisfy all governance
-requirements.
-
-### Model B — Fairness Violation
-
-A candidate designed to demonstrate that strong
-predictive performance alone is insufficient when
-fairness requirements are violated.
-
-### Model C — Data Drift Violation
-
-A candidate evaluated under significantly shifted
-data distributions to demonstrate the importance
-of data stability controls.
-
-> The expected decisions represent experimental
-> objectives. Actual governance decisions depend
-> on measured metrics and configured thresholds.
-
----
-
-## 🔄 MLOps Lifecycle
-
-```mermaid
-flowchart LR
-    A[Data] --> B[Training]
-    B --> C[Evaluation]
-    C --> D[Governance]
-    D --> E[Model Registry]
-    E --> F[Production Promotion]
-    F --> G[Monitoring]
-    G --> H[Re-evaluation]
-    H --> B
-
-    style D fill:#2563eb,color:#fff
-```
-
-The proposed lifecycle integrates responsible AI
-principles into the standard MLOps workflow.
-
-Each candidate model is evaluated and documented
-before any production promotion is authorized.
-
----
-
-## 📈 Experiment Tracking & Model Registry
-
-**MLflow** is used to manage the machine learning
-experimentation and model governance lifecycle.
-
-The system is designed to track:
-
-- Model parameters and hyperparameters.
-- Performance metrics.
-- Data drift metrics.
-- Fairness metrics.
-- Model versions.
-- Model cards.
-- Governance validation reports.
-- Final approval or rejection decisions.
-
-All candidate models are tracked to ensure
-reproducibility and traceability.
-
-Only approved candidates are eligible for production
-promotion.
-
----
-
-## ⚙️ CI/CD Automation
-
-The governance pipeline is designed to integrate with
-**GitHub Actions** to automate model validation.
+## System Architecture
 
 ```mermaid
 flowchart TD
-    A[Git Push] --> B[Install Dependencies]
-    B --> C[Run Automated Tests]
-    C --> D[Train Candidate Model]
-    D --> E[Run Governance Controls]
-    E --> F{Validation Successful?}
+    A[Adult Income Dataset] --> B[Data Preprocessing]
+    B --> C[Model Training]
+    C --> D[Three Candidate Scenarios]
 
-    F -->|Yes| G[Authorize Production Promotion]
-    F -->|No| H[Fail Governance Pipeline]
+    D --> E1[Performance Control]
+    D --> E2[Data Drift Control]
+    D --> E3[Fairness Control]
 
-    style G fill:#16a34a,color:#fff
-    style H fill:#dc2626,color:#fff
+    E1 --> F[Model Card Generation]
+    E2 --> F
+    E3 --> F
+
+    F --> G[Documentation Control]
+
+    E1 --> H[Governance Gate]
+    E2 --> H
+    E3 --> H
+    G --> H
+
+    H --> I[MLflow Model Registry]
+    I --> J{Approved?}
+
+    J -->|Yes| K[Production Alias]
+    J -->|No| L[Blocked Model]
+
+    K --> M[Decision Report]
+    L --> M
 ```
 
-The CI/CD workflow aims to automate:
+## Governance Policy
 
-- Environment configuration.
-- Dependency installation.
-- Unit and integration testing.
-- Candidate model training.
-- Governance evaluation.
-- Model validation.
-- Production promotion authorization.
+| Control | Metric | Acceptance threshold |
+|---|---|---|
+| Performance | Accuracy | >= 0.80 |
+| Data Drift | Maximum PSI | <= 0.25 |
+| Fairness | Equal Opportunity Gap | <= 0.10 |
+| Documentation | Model Card | Complete and valid |
 
----
+Thresholds are centralized in:
 
-## 🖥️ Governance Dashboard
+`config/thresholds.yaml`
 
-An interactive dashboard powered by **Streamlit**
-is planned to visualize model governance results
-and support transparent decision-making.
+The governance gate follows a fail-closed policy.
 
-### Dashboard Features
+Missing, invalid or failed controls prevent promotion.
 
-- Governance status overview.
-- Candidate model comparison.
-- Performance metrics visualization.
-- Data drift analysis.
-- Fairness analysis by sensitive group.
-- Model documentation status.
-- Governance decision history.
-- Approval and rejection explanations.
+## Experimental Scenarios
 
-The dashboard provides a centralized view of
-model reliability and governance compliance.
+### Model A - Compliant Candidate
 
----
+A candidate satisfying all four governance controls.
 
-## 🛠️ Technology Stack
+Expected decision: APPROVED.
 
-| Category | Technologies |
-|---|---|
-| Programming | Python 3.11 |
-| Data Processing | Pandas, NumPy |
-| Machine Learning | Scikit-learn |
-| Fairness Evaluation | Fairlearn |
-| Data Drift Detection | PSI, NumPy, Pandas |
-| Experiment Tracking | MLflow |
-| Model Registry | MLflow Model Registry |
-| Automated Testing | Pytest |
-| CI/CD | GitHub Actions |
-| Dashboard | Streamlit |
-| Version Control | Git, GitHub |
+### Model B - Fairness Violation
 
----
+A candidate with a significant difference in true
+positive rates between sensitive groups.
 
-## 🚀 Getting Started
+Expected decision: BLOCKED.
 
-### Prerequisites
+### Model C - Data Drift
 
-- Python 3.11
-- Git
-- Pip
-- Virtual environment
+A candidate evaluated against a simulated recent
+population with significant distribution changes.
 
-### 1. Clone the Repository
+Expected decision: BLOCKED.
+
+## Experimental Results
+
+The following rounded metrics were observed during
+local experimentation on Adult Income.
+
+| Metric | Model A | Model B | Model C |
+|---|---:|---:|---:|
+| Accuracy | 84.65% | 84.12% | 84.65% |
+| Precision | 69.91% | 72.77% | 69.91% |
+| Recall | 62.97% | 53.77% | 62.97% |
+| F1-score | 0.6626 | 0.6184 | 0.6626 |
+| Maximum PSI | 0.0072 | 0.0072 | 1.9123 |
+| Equal Opportunity Gap | 0.0024 | 0.4732 | 0.0024 |
+| Demographic Parity Gap | 0.1555 | 0.2414 | 0.1555 |
+
+After resolving metric naming compatibility,
+the local pipeline successfully produced the
+following governance decisions:
+
+| Governance Control | Model A | Model B | Model C |
+|---|---|---|---|
+| Performance | PASS | PASS | PASS |
+| Data Drift | PASS | PASS | FAIL |
+| Fairness | PASS | FAIL | PASS |
+| Documentation | PASS | PASS | PASS |
+| Final Decision | APPROVED | BLOCKED | BLOCKED |
+| Production Promotion | Yes | No | No |
+
+The successful local validation completed with
+37 passing automated tests and pipeline exit code 0.
+
+New executions generate fresh experimental results.
+
+## Project Structure
+
+```text
+ResponsibleML-Gate/
+├── .github/workflows/
+│   └── ci_cd.yml
+├── config/
+│   └── thresholds.yaml
+├── data/
+├── notebooks/
+│   └── 01_eda.ipynb
+├── src/
+│   ├── data_loader.py
+│   ├── preprocessing.py
+│   ├── train.py
+│   └── scenarios.py
+├── governance/
+│   ├── performance.py
+│   ├── drift.py
+│   ├── fairness.py
+│   ├── documentation.py
+│   └── gate.py
+├── registry/
+│   └── mlflow_registry.py
+├── model_cards/
+├── artifacts/
+├── tests/
+├── reports/
+├── docs/
+├── pipeline.py
+├── app.py
+├── requirements.txt
+└── README.md
+```
+
+## Technologies
+
+- Python
+- Pandas and NumPy
+- Scikit-learn
+- Fairlearn
+- MLflow Tracking
+- MLflow Model Registry
+- SQLite
+- Pytest
+- GitHub Actions
+- PyYAML
+- Matplotlib and Seaborn
+
+## Installation
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Amiri2812/ResponsibleML-Gate.git
 cd ResponsibleML-Gate
 ```
 
-### 2. Create a Virtual Environment
-
-```powershell
-py -3.11 -m venv .venv
-```
-
-### 3. Activate the Virtual Environment
+### 2. Create a virtual environment
 
 Windows PowerShell:
 
 ```powershell
+py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
 Linux / macOS:
 
 ```bash
+python3.11 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 4. Install Dependencies
+### 3. Install dependencies
 
 ```bash
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python -m pip check
 ```
 
----
+## Running the Project
 
-## ▶️ Usage
-
-The following commands describe the planned execution
-interface of the project.
-
-### Run the Complete Governance Pipeline
+### Run the complete pipeline
 
 ```bash
 python pipeline.py
 ```
 
-### Evaluate an Individual Candidate
+The pipeline:
+
+1. Loads and validates Adult Income.
+2. Trains three model candidates.
+3. Evaluates performance, drift and fairness.
+4. Generates model cards.
+5. Validates documentation.
+6. Applies the governance gate.
+7. Registers candidates in MLflow.
+8. Promotes the compliant model.
+9. Generates governance reports.
+
+### Evaluate an individual candidate
 
 ```bash
 python pipeline.py --candidate model_a
-```
-
-```bash
 python pipeline.py --candidate model_b
-```
-
-```bash
 python pipeline.py --candidate model_c
 ```
 
-### Run Automated Tests
+A blocked candidate returns a non-zero exit code
+in individual evaluation mode.
+
+In demonstration mode, expected model blocking
+is considered a successful governance outcome.
+
+Individual executions replace the latest results
+file. Run the complete pipeline again to restore
+the three-candidate demonstration report.
+
+## Automated Testing
 
 ```bash
 python -m pytest tests/ -v
 ```
 
-### Launch MLflow
+The automated tests cover:
+
+- Machine learning controls
+- Experimental scenarios
+- Model card validation
+- Governance gate decisions
+- MLflow model registration
+- Production promotion
+- Prevention of blocked model promotion
+
+## MLflow Tracking and Registry
+
+Start the MLflow interface:
 
 ```bash
-mlflow ui
+mlflow ui --backend-store-uri sqlite:///artifacts/mlflow/mlflow.db --host 127.0.0.1 --port 5000
 ```
 
-Access the MLflow interface:
+Open:
 
-http://localhost:5000
+http://127.0.0.1:5000
 
----
+Experiment:
 
-## ✅ Testing Strategy
+`ResponsibleML-Gate`
 
-The testing strategy covers both machine learning
-components and governance mechanisms.
+Registered model:
 
-| Test Category | Validation |
-|---|---|
-| Data Tests | Data quality and preprocessing |
-| Model Tests | Training and prediction |
-| Performance Tests | Metric calculation and thresholds |
-| Drift Tests | PSI calculation and drift detection |
-| Fairness Tests | Group disparities and fairness metrics |
-| Documentation Tests | Model card completeness |
-| Governance Tests | Approval and rejection logic |
-| Integration Tests | End-to-end pipeline execution |
+`AdultIncomeClassifier`
 
-The objective is to ensure that the pipeline
-produces consistent and reproducible governance
-decisions.
+Production model URI:
 
----
+`models:/AdultIncomeClassifier@production`
 
-## 🗺️ Project Roadmap
+All candidates are registered for traceability.
 
-- [ ] Dataset preparation and exploratory data analysis
-- [ ] Data preprocessing pipeline
-- [ ] Candidate model training
-- [ ] Performance validation
-- [ ] Data drift detection
-- [ ] Fairness evaluation
-- [ ] Model card generation and validation
-- [ ] Governance Gate implementation
-- [ ] MLflow tracking integration
-- [ ] Model Registry integration
-- [ ] Automated testing
-- [ ] GitHub Actions CI/CD workflow
-- [ ] Streamlit governance dashboard
-- [ ] Experimental evaluation
-- [ ] Final governance decision report
+Only approved candidates are eligible for promotion
+through the application's governance policy.
 
----
+## Generated Artifacts
 
-## 🌱 Responsible AI Principles
+After running the pipeline:
 
-ResponsibleML Gate is built around five fundamental
-principles:
+```text
+artifacts/
+├── results.json
+├── model_cards/
+│   ├── model_a.yaml
+│   ├── model_b.yaml
+│   └── model_c.yaml
+└── mlflow/
+    ├── mlflow.db
+    └── mlruns/
+```
 
-| Principle | Application |
-|---|---|
-| Reliability | Predictive performance validation |
-| Fairness | Detection of group disparities |
-| Robustness | Data drift monitoring |
-| Transparency | Model documentation |
-| Accountability | Traceable governance decisions |
+The human-readable decision report is available at:
 
-Passing automated governance controls does not
-guarantee the complete absence of bias or operational
-risk. Human oversight and continuous monitoring
-remain essential.
+`reports/decision_report.md`
 
----
+## CI/CD Automation
 
-## 🔮 Future Improvements
+GitHub Actions is configured to:
 
-- Automated fairness mitigation.
-- Continuous production monitoring.
-- Concept drift detection.
-- Automated retraining strategies.
-- Explainable AI integration using SHAP.
-- Containerization using Docker.
-- Model serving through FastAPI.
-- Advanced governance policies.
-- Human-in-the-loop model approval.
-- Automated rollback mechanisms.
+- Install Python dependencies.
+- Execute automated tests.
+- Run the complete governance pipeline.
+- Validate the expected candidate decisions.
+- Verify the MLflow production alias.
+- Archive generated governance reports.
 
----
+The workflow runs on pushes to main, pull requests
+targeting main, and manual execution.
 
-## 👨‍💻 Contributors
+## Responsible AI Considerations
 
-- **Amiri Abdelhadi** — [GitHub](https://github.com/Amiri2812)
-- **Chaibi Douae**
+High predictive accuracy does not guarantee fairness.
 
----
+A model may have good overall performance while
+producing unequal outcomes across sensitive groups.
 
-## 📍 Project Status
+ResponsibleML Gate demonstrates how governance
+controls can be integrated into the MLOps lifecycle
+to prevent non-compliant model promotion.
 
-**Under active development.**
+## Limitations
 
-Experimental results, governance thresholds,
-implementation details, and dashboard screenshots
-will be added as development progresses.
+- Governance thresholds are experimental.
+- Equal opportunity does not guarantee the absence
+  of discrimination under other fairness definitions.
+- Adult Income contains historical demographic data.
+- PSI measures distribution drift, not concept drift.
+- Model C performance is measured on the original
+  test set, not on labeled drifted data.
+- Production deployment is simulated using an
+  MLflow model alias.
+- GitHub Actions uses temporary local storage.
+- Only trusted serialized model artifacts should
+  be loaded.
+- The application-level governance gate does not
+  replace production access control.
 
----
+## Conclusion
 
-<div align="center">
+ResponsibleML Gate demonstrates that responsible
+model deployment requires more than predictive
+performance.
 
-### 🛡️ ResponsibleML Gate
-
-**Reliable Models. Fair Decisions. Responsible Deployment.**
-
-*Building machine learning systems that deserve to be trusted.*
-
-</div>
+By combining automated governance controls,
+model documentation, MLflow and CI/CD, the project
+provides a reproducible academic demonstration of
+responsible machine learning deployment.
