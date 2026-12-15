@@ -1,0 +1,41 @@
+model_name: model_b
+
+version: "1.0"
+
+description: >
+  Experimental candidate designed to demonstrate
+  a fairness-related governance failure.
+
+intended_use: >
+  Academic evaluation of fairness controls
+  using the Adult Income dataset.
+
+training_data:
+  dataset: Adult Income
+  n_samples: null
+  features: null
+
+metrics:
+  accuracy: null
+  precision: null
+  recall: null
+  f1_score: null
+
+fairness:
+  sensitive_attribute: sex
+  equal_opportunity_gap: null
+  demographic_parity_gap: null
+
+limitations:
+  - Experimental fairness failure scenario.
+  - Not intended for real-world decision-making.
+
+risks:
+  - Potential unequal treatment between groups.
+  - Potential discrimination.
+
+monitoring:
+  performance: Accuracy
+  drift: Population Stability Index
+  fairness: Equal Opportunity Gap
+  policy: Block promotion when any governance control fails.

@@ -1,0 +1,41 @@
+model_name: model_c
+
+version: "1.0"
+
+description: >
+  Experimental candidate evaluated under simulated
+  significant data drift.
+
+intended_use: >
+  Academic evaluation of data drift controls
+  using the Adult Income dataset.
+
+training_data:
+  dataset: Adult Income
+  n_samples: null
+  features: null
+
+metrics:
+  accuracy: null
+  precision: null
+  recall: null
+  f1_score: null
+
+fairness:
+  sensitive_attribute: sex
+  equal_opportunity_gap: null
+  demographic_parity_gap: null
+
+limitations:
+  - Recent data distributions may differ from training data.
+  - The drift scenario is experimentally simulated.
+
+risks:
+  - Performance degradation.
+  - Unreliable predictions under distribution changes.
+
+monitoring:
+  performance: Accuracy
+  drift: Population Stability Index
+  fairness: Equal Opportunity Gap
+  policy: Block promotion when any governance control fails.

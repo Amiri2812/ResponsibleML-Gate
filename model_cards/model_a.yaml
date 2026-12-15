@@ -1,0 +1,40 @@
+model_name: model_a
+
+version: "1.0"
+
+description: >
+  Candidate designed to satisfy all governance controls.
+
+intended_use: >
+  Academic binary classification of annual income
+  using the Adult Income dataset.
+
+training_data:
+  dataset: Adult Income
+  n_samples: null
+  features: null
+
+metrics:
+  accuracy: null
+  precision: null
+  recall: null
+  f1_score: null
+
+fairness:
+  sensitive_attribute: sex
+  equal_opportunity_gap: null
+  demographic_parity_gap: null
+
+limitations:
+  - Historical data may not represent current populations.
+  - The model is not intended for real financial decisions.
+
+risks:
+  - Potential discrimination.
+  - Performance degradation caused by data drift.
+
+monitoring:
+  performance: Accuracy
+  drift: Population Stability Index
+  fairness: Equal Opportunity Gap
+  policy: Block promotion when any governance control fails.
